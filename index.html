@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kedir Electric — የትዕዛዝ ሁኔታ እና ማዘዣ</title>
+  <title>Kedir Electric Work — የትዕዛዝ ሁኔታ እና ማዘዣ</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -12,15 +12,77 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f3f6fb;
-      color: #111827;
+      background: #f1f5f9;
+      color: #0f172a;
       line-height: 1.5;
     }
 
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .topbar-badge {
+      font-size: 12px;
+      background: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .container {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
       padding: 16px;
+    }
+
+    .brand-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 65%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .brand-hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-hero p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contact-pill {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .card {
@@ -31,21 +93,22 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
-    h2, h3 {
-      margin: 0 0 8px;
+    h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
       color: #0f172a;
     }
 
     .muted {
-      margin: 0 0 14px;
-      color: #4b5563;
-      font-size: 14px;
+      margin: 0 0 12px;
+      color: #475569;
+      font-size: 13px;
     }
 
     .search-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .search-row input {
@@ -53,25 +116,37 @@
       min-width: 0;
     }
 
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin: 10px 0 6px;
-      color: #1f2937;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    input, select {
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 5px;
+      color: #1e293b;
+    }
+
+    input, select, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
       background: #fff;
-      color: #111827;
+      color: #0f172a;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: 2px solid #2563eb;
       outline-offset: 1px;
       border-color: #2563eb;
@@ -82,14 +157,10 @@
       border-radius: 10px;
       padding: 12px 16px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       color: #fff;
       background: #1d4ed8;
-    }
-
-    button:active {
-      transform: scale(0.99);
     }
 
     .btn-whatsapp {
@@ -118,21 +189,9 @@
       border-bottom: 0;
     }
 
-    .status-ready {
-      color: #15803d;
-      font-weight: 700;
-    }
-
-    .remain-amount {
-      color: #dc2626;
-      font-weight: 700;
-    }
-
-    .error-msg {
-      color: #b91c1c;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .status-ready { color: #15803d; font-weight: 700; }
+    .remain-amount { color: #dc2626; font-weight: 700; }
+    .error-msg { color: #b91c1c; font-weight: 700; font-size: 14px; }
 
     .price-list {
       list-style: none;
@@ -149,9 +208,7 @@
       font-size: 14px;
     }
 
-    .price-list li:last-child {
-      border-bottom: 0;
-    }
+    .price-list li:last-child { border-bottom: 0; }
 
     .price-tag {
       color: #1d4ed8;
@@ -174,20 +231,43 @@
       padding: 4px 0;
     }
 
+    .status-note {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 18px;
+      color: #15803d;
+    }
+
     footer.site-footer {
-      max-width: 680px;
+      max-width: 700px;
       margin: 8px auto 28px;
       padding: 12px 16px;
       text-align: center;
       font-size: 13px;
       color: #475569;
-      word-break: break-word;
     }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <span class="topbar-title">kedir-app</span>
+    <span class="topbar-badge">0935430659 / 0937252628</span>
+  </header>
+
   <main class="container">
-    <!-- 1. የትዕዛዝ ኮድ ፍለጋ -->
+    <!-- 1. Kedir Electric Work ባነር (ከፍለጋው በላይ) -->
+    <section class="brand-hero" aria-label="Kedir Electric Work">
+      <h1>⚡ Kedir Electric Work</h1>
+      <p>የኤሌክትሪክ ምጣድ፣ ስቶቭ፣ ሪዚስታንስ እና ሽቦ/ኮይል ጥገናና ሽያጭ — ፈጣን ትዕዛዝ እና ክትትል።</p>
+      <div class="contact-pills">
+        <a class="contact-pill" href="tel:0935430659">📞 0935430659</a>
+        <a class="contact-pill" href="tel:0937252628">📞 0937252628</a>
+      </div>
+    </section>
+
+    <!-- 2. የእቃውን ሁኔታ ፍለጋ -->
     <section class="card" aria-label="የእቃውን ሁኔታ ፍለጋ">
       <h2>🔍 የእቃውን ሁኔታ ይፈልጉ</h2>
       <p class="muted">በደረሰኝዎ ላይ ያለውን ኮድ ያስገቡ (ለምሳሌ፡ 101 ወይም 102)</p>
@@ -202,147 +282,9 @@
       </div>
     </section>
 
-    <!-- 2. የማዘዣ ፎርም -->
+    <!-- 3. የማዘዣ ፎርም (በኢትዮጵያ አቆጣጠር + WhatsApp) -->
     <section class="card" aria-label="የማዘዣ ፎርም">
-      <h2>📝 የማዘዣ ፎርም (Kedir Electric)</h2>
-      <p class="muted">አዲስ ጥገና ወይም ትዕዛዝ ለማስገባት ዝርዝሩን ይሙሉ።</p>
+      <h2>📝 የማዘዣ ፎርም (Kedir Electric Work)</h2>
+      <p class="muted">ቀናትና ሰዓቶች በኢትዮጵያ አቆጣጠር ይቀመጣሉ፤ ትዕዛዙ በቀጥታ ወደ WhatsApp ይላካል።</p>
 
-      <label for="cust-name">የደንበኛ ስም</label>
-      <input id="cust-name" type="text" placeholder="ለምሳሌ፡ አበበ ከበደ" />
-
-      <label for="cust-phone">ስልክ ቁጥር</label>
-      <input id="cust-phone" type="tel" placeholder="09..." />
-
-      <label for="item-select">የእቃ አይነትና አገልግሎት</label>
-      <select id="item-select" onchange="updateOrderPrice()">
-        <option value="800" data-name="የኤሌክትሪክ ምጣድ ሪዚስታንስ ቅያሬ">የኤሌክትሪክ ምጣድ ሪዚስታንስ ቅያሬ — 650 - 950 ብር (አማካይ 800)</option>
-        <option value="575" data-name="የስቶቭ ሪዚስታንስ ቅያሬ">የስቶቭ ሪዚስታንስ ቅያሬ — 450 - 700 ብር (አማካይ 575)</option>
-        <option value="250" data-name="የኬብል እና ፕላግ ጥገና">የኬብል እና ፕላግ ጥገና — 250 ብር</option>
-        <option value="300" data-name="ሙሉ ፍተሻ እና ማስተካከያ">ሙሉ ፍተሻ እና ማስተካከያ — 300 ብር</option>
-      </select>
-
-      <label for="item-qty">ብዛት</label>
-      <input id="item-qty" type="number" min="1" value="1" oninput="updateOrderPrice()" />
-
-      <label for="paid-amount">የተከፈለ ቅድሚያ ክፍያ (ብር)</label>
-      <input id="paid-amount" type="number" min="0" value="0" oninput="updateOrderPrice()" />
-
-      <div class="summary-box">
-        <div><span>ጠቅላላ ግምት ዋጋ፡</span><strong><span id="total-price">800</span> ብር</strong></div>
-        <div><span>ቀሪ ክፍያ፡</span><strong class="remain-amount"><span id="remain-price">800</span> ብር</strong></div>
-      </div>
-
-      <button type="button" class="btn-whatsapp" onclick="sendOrderToWhatsApp()">
-        ትዕዛዝ በWhatsApp ላክ
-      </button>
-    </section>
-
-    <!-- 3. አጠቃላይ የዋጋ ዝርዝር -->
-    <section class="card" aria-label="አጠቃላይ የዋጋ ዝርዝር">
-      <h2>💰 አጠቃላይ የዋጋ ዝርዝር</h2>
-      <ul class="price-list">
-        <li><span>የምጣድ ሪዚስታንስ ቅያሬ</span><span class="price-tag">650 - 950 ብር</span></li>
-        <li><span>የስቶቭ ሪዚስታንስ ቅያሬ</span><span class="price-tag">450 - 700 ብር</span></li>
-        <li><span>የኬብል እና ፕላግ ጥገና</span><span class="price-tag">250 ብር</span></li>
-        <li><span>ሙሉ ፍተሻ እና ማስተካከያ</span><span class="price-tag">300 ብር</span></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    © Kedir Electric — ጥራት ያለው የኤሌክትሪክ ምጣድና ስቶቭ አገልግሎት
-  </footer>
-
-  <script>
-    // የስልክ ቁጥርህን ወደ ትክክለኛው ቀይር (ለምሳሌ 2519XXXXXXXX)
-    const KEDIR_PHONE = "251900000000";
-
-    const ORDERS = {
-      "101": {
-        customer: "አበባ ከበደ",
-        item: "የኤሌክትሪክ ምጣድ",
-        status: "ተጠናቆ ዝግጁ ነው",
-        total: 1200,
-        paid: 500,
-        remaining: 700
-      },
-      "102": {
-        customer: "ምሳሌ ደንበኛ",
-        item: "ስቶቭ",
-        status: "እየተሰራ ነው",
-        total: 900,
-        paid: 400,
-        remaining: 500
-      }
-    };
-
-    function searchOrder() {
-      const code = document.getElementById("order-code-input").value.trim();
-      const box = document.getElementById("order-result");
-      const order = ORDERS[code];
-
-      if (!code) {
-        box.innerHTML = `<div class="error-msg">እባክዎ የትዕዛዝ ኮድ ያስገቡ።</div>`;
-        return;
-      }
-
-      if (!order) {
-        box.innerHTML = `<div class="error-msg">ኮድ "${code}" አልተገኘም። እባክዎ እንደገና ያረጋግጡ።</div>`;
-        return;
-      }
-
-      box.innerHTML = `
-        <div class="result-row"><span>ኮድ፡</span><strong>${code}</strong></div>
-        <div class="result-row"><span>ደንበኛ፡</span><strong>${order.customer}</strong></div>
-        <div class="result-row"><span>የእቃ አይነት፡</span><strong>${order.item}</strong></div>
-        <div class="result-row"><span>ሁኔታ፡</span><span class="status-ready">${order.status}</span></div>
-        <div class="result-row"><span>ጠቅላላ ዋጋ፡</span><strong>${order.total} ብር</strong></div>
-        <div class="result-row"><span>የተከፈለ ቅድሚያ፡</span><strong>${order.paid} ብር</strong></div>
-        <div class="result-row"><span>ቀሪ ክፍያ፡</span><span class="remain-amount">${order.remaining} ብር</span></div>
-      `;
-    }
-
-    function updateOrderPrice() {
-      const select = document.getElementById("item-select");
-      const unitPrice = Number(select.value) || 0;
-      const qty = Math.max(1, Number(document.getElementById("item-qty").value) || 1);
-      const paid = Math.max(0, Number(document.getElementById("paid-amount").value) || 0);
-
-      const total = unitPrice * qty;
-      const remain = Math.max(0, total - paid);
-
-      document.getElementById("total-price").textContent = total;
-      document.getElementById("remain-price").textContent = remain;
-    }
-
-    function sendOrderToWhatsApp() {
-      const name = document.getElementById("cust-name").value.trim() || "ያልተጠቀሰ";
-      const phone = document.getElementById("cust-phone").value.trim() || "ያልተጠቀሰ";
-      const select = document.getElementById("item-select");
-      const itemName = select.options[select.selectedIndex].dataset.name;
-      const qty = Math.max(1, Number(document.getElementById("item-qty").value) || 1);
-      const total = document.getElementById("total-price").textContent;
-      const paid = document.getElementById("paid-amount").value || 0;
-      const remain = document.getElementById("remain-price").textContent;
-
-      const msg =
-        `አዲስ ትዕዛዝ - Kedir Electric\n` +
-        `ስም: ${name}\n` +
-        `ስልክ: ${phone}\n` +
-        `እቃ/አገልግሎት: ${itemName}\n` +
-        `ብዛት: ${qty}\n` +
-        `ጠቅላላ ግምት: ${total} ብር\n` +
-        `ቅድሚያ ክፍያ: ${paid} ብር\n` +
-        `ቀሪ: ${remain} ብር`;
-
-      const url = `https://wa.me/${KEDIR_PHONE}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
-    }
-
-    // ገጹ ሲከፈት 101ን በራስ-ሰር አሳይ
-    document.getElementById("order-code-input").value = "101";
-    searchOrder();
-    updateOrderPrice();
-  </script>
-</body>
-</html>
+      <label for="
