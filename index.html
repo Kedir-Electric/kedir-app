@@ -17,29 +17,6 @@
       line-height: 1.5;
     }
 
-    .topbar {
-      background: #0f172a;
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .topbar-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .topbar-badge {
-      font-size: 12px;
-      background: #1d4ed8;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
     .container {
       max-width: 700px;
       margin: 0 auto;
@@ -251,11 +228,6 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <span class="topbar-title">kedir-app</span>
-    <span class="topbar-badge">0935430659 / 0937252628</span>
-  </header>
-
   <main class="container">
     <!-- 1. Kedir Electric Work ባነር (ከፍለጋው በላይ) -->
     <section class="brand-hero" aria-label="Kedir Electric Work">
@@ -274,7 +246,7 @@
 
       <div class="search-row">
         <input id="order-code-input" type="text" inputmode="numeric" placeholder="101" />
-        <button type="button" onclick="searchOrder()">ፈልግ</button>
+        <button id="search-order-btn" type="button">ፈልግ</button>
       </div>
 
       <div id="order-result" class="result-box">
@@ -287,4 +259,16 @@
       <h2>📝 የማዘዣ ፎርም (Kedir Electric Work)</h2>
       <p class="muted">ቀናትና ሰዓቶች በኢትዮጵያ አቆጣጠር ይቀመጣሉ፤ ትዕዛዙ በቀጥታ ወደ WhatsApp ይላካል።</p>
 
-      <label for="
+      <label for="cust-name">የደንበኛ ስም</label>
+      <input id="cust-name" type="text" placeholder="ለምሳሌ፡ አበበ ከበደ" />
+
+      <label for="cust-phone">ስልክ ቁጥር</label>
+      <input id="cust-phone" type="tel" placeholder="09..." />
+
+      <label for="item-select">የእቃ አይነትና አገልግሎት</label>
+      <select id="item-select">
+        <option value="10500" data-name="አዲስ ኖርማል ምጣድ">አዲስ ኖርማል ምጣድ — 10,500 ብር</option>
+        <option value="15000" data-name="አዲስ ተንቀሳቃሽ ምጣድ">አዲስ ተንቀሳቃሽ ምጣድ — 15,000 ብር</option>
+        <option value="1200" data-name="የምጣድ ሬዚስታንስ ቅያሬ">የምጣድ ሬዚስታንስ ቅያሬ — 1,200 ብር</option>
+        <option value="3000" data-name="የምጣድ ሽክላ ቅያሬ">የምጣድ ሽክላ ቅያሬ — 3,000 ብር</option>
+        <option value="3200" data-name="ባለ 2 ሽክላ
