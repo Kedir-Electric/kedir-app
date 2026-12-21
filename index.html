@@ -130,7 +130,7 @@
   <main class="container">
     <section class="brand-hero" aria-label="Kedir Electric Work">
       <h1>⚡ Kedir Electric Work</h1>
-      <p>የኤሌክትሪክ ምጣድ፣ ስቶቭ፣ ሪዚስታንስ እና ሽቦ/ኮይል ጥገናና ሽያጭ — ፈጣን ትዕዛዝ እና ክትትል።</p>
+      <p>የኤሌክትሪክ ዝርጋታ ፣ ምጣድ፣ ስቶቭ እና የመሳሰሉትን ጥገናና ሽያጭ — ፈጣን ትዕዛዝ እና ክትትል።</p>
       <div class="contact-pills">
         <a class="contact-pill" href="tel:0935430659">📞 0935430659</a>
         <a class="contact-pill" href="tel:0937252628">📞 0937252628</a>
@@ -138,8 +138,8 @@
     </section>
 
     <section class="card" aria-label="የእቃውን ሁኔታ ፍለጋ">
-      <h2>🔍 የእቃውን ሁኔታ ይፈልጉ</h2>
-      <p class="muted">በደረሰኝዎ ላይ ያለውን ኮድ ያስገቡ (ለምሳሌ፡ 101 ወይም 102)</p>
+      <h2>🔍 የእቃውን ሁኔታ ይፈትሹ</h2>
+      <p class="muted">በደረሰኝዎ ላይ ያለውን ኮድ ያስገቡ (ለምሳሌ፡ 01 ወይም 02)</p>
       <div class="search-row">
         <input id="order-code-input" type="text" inputmode="numeric" placeholder="101" />
         <button id="search-order-btn" type="button">ፈልግ</button>
@@ -150,8 +150,8 @@
     </section>
 
     <section class="card" aria-label="የማዘዣ ፎርም">
-      <h2>📝 የማዘዣ ፎርም (Kedir Electric Work)</h2>
-      <p class="muted">ቀናትና ሰዓቶች በኢትዮጵያ አቆጣጠር ይቀመጣሉ፤ ትዕዛዙ በቀጥታ ወደ WhatsApp ይላካል።</p>
+      <h2>📝 የማዘዣ ፎርም </h2>
+      <p class="muted"> </p>
 
       <label for="cust-name">የደንበኛ ስም</label>
       <input id="cust-name" type="text" placeholder="ለምሳሌ፡ አበበ ከበደ" />
@@ -159,7 +159,7 @@
       <label for="cust-phone">ስልክ ቁጥር</label>
       <input id="cust-phone" type="tel" placeholder="09..." />
 
-      <label for="item-select">የእቃ አይነትና አገልግሎት</label>
+      <label for="item-select">የእቃ አይነት </label>
       <select id="item-select">
         <option value="10500" data-name="አዲስ ኖርማል ምጣድ">አዲስ ኖርማል ምጣድ — 10,500 ብር</option>
         <option value="15000" data-name="አዲስ ተንቀሳቃሽ ምጣድ">አዲስ ተንቀሳቃሽ ምጣድ — 15,000 ብር</option>
@@ -189,22 +189,21 @@
 
       <div class="grid-2">
         <div>
-          <label for="order-date-et">ያዘዙበት ቀን (ኢትዮጵያ)</label>
+          <label for="order-date-et">ያዘዙበት ቀን </label>
           <input id="order-date-et" type="text" placeholder="ለምሳሌ፡ ታህሳስ 14/2019" />
         </div>
         <div>
-          <label for="order-time-et">ያዘዙበት ሰዓት (በኛ አቆጣጠር)</label>
+          <label for="order-time-et"> </label>
           <input id="order-time-et" type="text" placeholder="ለምሳሌ፡ 6:24 ሌሊት" />
         </div>
       </div>
 
       <div class="grid-2">
         <div>
-          <label for="pickup-date-et">መውሰድ የሚፈልጉበት ቀን (ኢትዮጵያ)</label>
-          <input id="pickup-date-et" type="text" placeholder="ለምሳሌ፡ ታህሳስ 16/2019" />
+          <label for="pickup-date-et">መውሰድ የሚፈልጉበት ቀን </label>
+          <input id="pickup-date-et" type="text" placeholder= />
         </div>
         <div>
-          <label for="pickup-time-et">መውሰድ የሚፈልጉበት ሰዓት (በኛ አቆጣጠር)</label>
           <input id="pickup-time-et" type="text" placeholder="ለምሳሌ፡ 10:00 ከሰዓት" />
         </div>
       </div>
@@ -246,8 +245,8 @@
   <script>
     const KEDIR_WHATSAPP_PHONE = "251935430659";
     const ORDERS = {
-      "101": { customer: "አበባ ከበደ", item: "አዲስ ኖርማል ምጣድ", status: "ተጠናቆ ዝግጁ ነው", total: 10500, paid: 5000, remaining: 5500 },
-      "102": { customer: "ምሳሌ ደንበኛ", item: "የምጣድ ሬዚስታንስ ቅያሬ", status: "እየተሰራ ነው", total: 1200, paid: 500, remaining: 700 }
+      "101": { customer: "ደምበኛ1", item: "አዲስ ኖርማል ምጣድ", status: "ተጠናቆ ዝግጁ ነው", total: 10500, paid: 5000, remaining: 5500 },
+      "102": { customer: "ደንበኛ2", item: "የምጣድ ሬዚስታንስ ቅያሬ", status: "እየተሰራ ነው", total: 1200, paid: 500, remaining: 700 }
     };
 
     function getEthiopianTimeNow() {
