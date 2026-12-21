@@ -1,0 +1,23 @@
+{
+  "name": "Kedir Electric",
+  "short_name": "Kedir Electric",
+  "description": "የኤሌክትሪክ ምጣድ እና ስቶቭ ማምረቻና ጥገና - የደንበኞች ሁኔታ መከታተያ",
+  "start_url": "/kedir-app/",
+  "scope": "/kedir-app/",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1d4ed8",
+  "lang": "am",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
