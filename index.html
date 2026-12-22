@@ -193,30 +193,18 @@
           <input id="order-date-et" type="text" placeholder="ለምሳሌ፡ ታህሳስ 14/2019" />
         </div>
         <div>
-          <label for="order-time-et"> </label>
-          <input id="order-time-et" type="text" placeholder="ለምሳሌ፡ 6:24 ሌሊት" />
-        </div>
-      </div>
-
-      <div class="grid-2">
+         <div class="grid-2">
         <div>
           <label for="pickup-date-et">መውሰድ የሚፈልጉበት ቀን </label>
           <input id="pickup-date-et" type="text" placeholder= />
         </div>
         <div>
-          <input id="pickup-time-et" type="text" placeholder="ለምሳሌ፡ 10:00 ከሰዓት" />
-        </div>
-      </div>
-
-      <label for="order-note">ተጨማሪ ማስታወሻ (አማራጭ)</label>
-      <textarea id="order-note" rows="2" placeholder="አድራሻ ወይም ልዩ ትዕዛዝ..."></textarea>
-
-      <div class="summary-box">
+       <div class="summary-box">
         <div><span>ጠቅላላ ዋጋ፡</span><strong><span id="total-price">10500</span> ብር</strong></div>
         <div><span>ቀሪ ክፍያ፡</span><strong class="remain-amount"><span id="remain-price">10500</span> ብር</strong></div>
       </div>
 
-      <button id="send-wa-btn" type="button" class="btn-whatsapp">ትዕዛዝ በWhatsApp ላክ</button>
+      <button id="send-wa-btn" type="button" class="btn-whatsapp">ትዕዛዝ ላክ</button>
       <div id="wa-status" class="status-note"></div>
     </section>
 
@@ -245,8 +233,8 @@
   <script>
     const KEDIR_WHATSAPP_PHONE = "251935430659";
     const ORDERS = {
-      "101": { customer: "ደምበኛ1", item: "አዲስ ኖርማል ምጣድ", status: "ተጠናቆ ዝግጁ ነው", total: 10500, paid: 5000, remaining: 5500 },
-      "102": { customer: "ደንበኛ2", item: "የምጣድ ሬዚስታንስ ቅያሬ", status: "እየተሰራ ነው", total: 1200, paid: 500, remaining: 700 }
+      "101": { customer: "ደምበኛ1", item: "አዲስ ኖርማል ምጣድ", status: "አልቋል መውሰድ ይችላሉ", total: 10500, paid: 5000, remaining: 5500 },
+      "102": { customer: "ደንበኛ2", item: "የምጣድ ሬዚስታንስ ቅያሬ", status: "በመሰራት ላይ ነው", total: 1200, paid: 500, remaining: 700 }
     };
 
     function getEthiopianTimeNow() {
@@ -315,7 +303,7 @@
         `💰 ጠቅላላ: ${total} ብር | ቅድሚያ: ${paid} ብር | ቀሪ: ${remain} ብር\n` +
         `📅 ያዘዙበት: ${orderDateEt} (${orderTimeEt} - በኛ አቆጣጠር)\n` +
         `📦 መውሰድ የሚፈልጉት: ${pickupDateEt} (${pickupTimeEt} - በኛ አቆጣጠር)\n` +
-        `📝 ማስታወሻ: ${note}`;
+        `👌እኛን ስለመረጡ እናመሰግናለን ${note}`;
 
       window.open(`https://wa.me/${KEDIR_WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`, "_blank");
       statusEl.textContent = "WhatsApp መልዕክት ተዘጋጅቷል — መላኩን ያረጋግጡ።";
