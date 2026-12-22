@@ -1,325 +1,101 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kedir Electric Work — የትዕዛዝ ሁኔታ እና ማዘዣ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedir Electric - የእቃ ሁኔታ እና የዋጋ ዝርዝር</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1d4ed8">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.5;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f3f6fb; color: #1f2937; }
+    .container { max-width: 480px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: white; padding: 24px 16px; border-radius: 16px; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin-bottom: 16px;
     }
-    .container { max-width: 700px; margin: 0 auto; padding: 16px; }
-    .brand-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 65%, #0ea5e9 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-    }
-    .brand-hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.3px; }
-    .brand-hero p { margin: 0 0 12px; font-size: 14px; color: #e2e8f0; }
-    .contact-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .contact-pill {
-      display: inline-block;
-      text-decoration: none;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+    .header h1 { margin: 0 0 6px 0; font-size: 24px; }
+    .header p { margin: 0 0 12px 0; font-size: 14px; opacity: 0.92; }
+    .order-link-btn {
+      display: inline-block; background: #16a34a; color: #fff; text-decoration: none;
+      padding: 10px 18px; border-radius: 10px; font-weight: bold; font-size: 14px;
     }
     .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      background: white; padding: 18px; border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px;
     }
-    h2 { margin: 0 0 6px; font-size: 18px; color: #0f172a; }
-    .muted { margin: 0 0 12px; color: #475569; font-size: 13px; }
-    .search-row { display: flex; gap: 10px; margin-bottom: 12px; }
-    .search-row input { flex: 1; min-width: 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; color: #1e293b; }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fff;
-      color: #0f172a;
+    .card h2 { margin: 0 0 8px 0; font-size: 18px; color: #1e3a8a; }
+    .hint { margin: 0 0 12px 0; font-size: 13px; color: #6b7280; }
+    .search-box { display: flex; gap: 8px; }
+    .search-box input {
+      flex: 1; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px;
+      font-size: 15px; outline: none;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid #2563eb;
-      outline-offset: 1px;
-      border-color: #2563eb;
+    .search-box input:focus { border-color: #2563eb; }
+    .search-box button {
+      background: #2563eb; color: white; border: none; padding: 0 20px;
+      border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer;
     }
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      background: #1d4ed8;
+    .result { margin-top: 14px; display: none; }
+    .not-found {
+      padding: 12px; border-radius: 10px; background: #fef2f2;
+      border: 1px solid #ef4444; color: #991b1b; font-size: 14px;
     }
-    .btn-whatsapp { width: 100%; background: #16a34a; margin-top: 12px; }
-    .result-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 7px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 14px;
+    .order-card {
+      padding: 12px; border-radius: 10px; background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
-    .result-row:last-child { border-bottom: 0; }
-    .status-ready { color: #15803d; font-weight: 700; }
-    .remain-amount { color: #dc2626; font-weight: 700; }
-    .error-msg { color: #b91c1c; font-weight: 700; font-size: 14px; }
-    .price-list { list-style: none; padding: 0; margin: 8px 0 0; }
-    .price-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #eef2f7;
-      font-size: 14px;
+    .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 14px;
     }
-    .price-list li:last-child { border-bottom: 0; }
-    .price-tag { color: #1d4ed8; font-weight: 700; white-space: nowrap; }
-    .summary-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      font-size: 14px;
+    .row:last-child { border-bottom: none; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      display: inline-block;
     }
-    .summary-box div { display: flex; justify-content: space-between; padding: 4px 0; }
-    .status-note {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      min-height: 18px;
-      color: #15803d;
+    .badge-done {
+      background: #dcfce7; color: #166534; border: 1px solid #22c55e;
     }
-    footer.site-footer {
-      max-width: 700px;
-      margin: 8px auto 28px;
-      padding: 12px 16px;
-      text-align: center;
-      font-size: 13px;
-      color: #475569;
+    .badge-progress {
+      background: #fef9c3; color: #854d0e; border: 1px solid #eab308;
     }
+    .badge-not-started {
+      background: #fee2e2; color: #991b1b; border: 1px solid #ef4444;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .price-item {
+      display: flex; justify-content: space-between; padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9; font-size: 15px;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-val { font-weight: bold; color: #1d4ed8; }
+    .footer { text-align: center; font-size: 12px; color: #6b7280; margin-top: 20px; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="brand-hero" aria-label="Kedir Electric Work">
-      <h1>⚡ Kedir Electric Work</h1>
-      <p>የኤሌክትሪክ ዝርጋታ ፣ ምጣድ፣ ስቶቭ እና የመሳሰሉትን ጥገናና ሽያጭ</p>
-      <div class="contact-pills">
-        <a class="contact-pill" href="tel:0935430659">📞 0935430659</a>
-        <a class="contact-pill" href="tel:0937252628">📞 0937252628</a>
-      </div>
-    </section>
+  <div class="container">
+    <div class="header">
+      <h1>⚡ Kedir Electric</h1>
+      <p>የኤሌክትሪክ ምጣድ እና ስቶቭ ማምረቻና ጥገና</p>
+      <a class="order-link-btn" href="order.html">📦 አዲስ ትዕዛዝ ላክ (Order)</a>
+    </div>
 
-    <section class="card" aria-label="የእቃውን ሁኔታ ፍለጋ">
+    <div class="card">
       <h2>🔍 የእቃውን ሁኔታ ይፈትሹ</h2>
-      <p class="muted">በደረሰኝዎ ላይ ያለውን ኮድ ያስገቡ (ለምሳሌ፡ 101 ወይም 102)</p>
-      <div class="search-row">
-        <input id="order-code-input" type="text" inputmode="numeric" placeholder="101" />
-        <button id="search-order-btn" type="button">ፈልግ</button>
+      <div class="legend">
+        <span class="badge badge-done">አልቋል</span>
+        <span class="badge badge-progress">በመሰራት ላይ</span>
+        <span class="badge badge-not-started">ገና አልተጀመረም</span>
       </div>
-      <div id="order-result" class="result-box">
-        <div class="muted" style="margin:0;">ኮድ አስገብተው «ፈልግ» ይጫኑ።</div>
+      <p class="hint">በደረሰኝዎ ላይ ያለውን ኮድ ያስገቡ (ለምሳሌ፡ 05፣ 101፣ 102፣ 103)</p>
+      <div class="search-box">
+        <input type="text" id="codeInput" placeholder="ኮድ ያስገቡ (ምሳሌ: 101)">
+        <button type="button" onclick="checkStatus()">ፈልግ</button>
       </div>
-    </section>
+      <div id="resultBox" class="result"></div>
+    </div>
 
-    <section class="card" aria-label="የማዘዣ ፎርም">
-      <h2>📝 የማዘዣ ፎርም </h2>
-      <p class="muted"> </p>
-
-      <label for="cust-name">የደንበኛ ስም</label>
-      <input id="cust-name" type="text" placeholder="ለምሳሌ፡ kedir" />
-
-      <label for="cust-phone">ስልክ ቁጥር</label>
-      <input id="cust-phone" type="tel" placeholder="09..." />
-
-      <label for="item-select">የእቃ አይነት </label>
-      <select id="item-select">
-        <option value="10500" data-name="አዲስ ኖርማል ምጣድ">አዲስ ኖርማል ምጣድ — 10,500 ብር</option>
-        <option value="15000" data-name="አዲስ ተንቀሳቃሽ ምጣድ">አዲስ ተንቀሳቃሽ ምጣድ — 15,000 ብር</option>
-        <option value="1200" data-name="የምጣድ ሬዚስታንስ ቅያሬ">የምጣድ ሬዚስታንስ ቅያሬ — 1,200 ብር</option>
-        <option value="3000" data-name="የምጣድ ሽክላ ቅያሬ">የምጣድ ሽክላ ቅያሬ — 3,000 ብር</option>
-        <option value="3200" data-name="ባለ 2 ሽክላ ኖርማል ስቶቭ">ባለ 2 ሽክላ ኖርማል ስቶቭ — 3,200 ብር</option>
-        <option value="4000" data-name="የተቀላቀለ ኖርማል ስቶቭ">የተቀላቀለ ኖርማል ስቶቭ — 4,000 ብር</option>
-        <option value="5000" data-name="DS Coil ስቶቭ">DS Coil ስቶቭ — 5,000 ብር</option>
-        <option value="4500" data-name="የተቀላቀለ DS ስቶቭ">የተቀላቀለ DS ስቶቭ — 4,500 ብር</option>
-        <option value="1800" data-name="ባለ 1 ስቶቭ">ባለ 1 ስቶቭ — 1,800 ብር</option>
-        <option value="2500" data-name="ባለ 1DS Coil ስቶቭ">ባለ 1DS Coil ስቶቭ — 2,500 ብር</option>
-        <option value="7000" data-name="የቁም ሽክላ ስቶቭ">የቁም ሽክላ ስቶቭ — 7,000 ብር</option>
-        <option value="7500" data-name="የተቀላቀለ የቁም ስቶቭ">የተቀላቀለ የቁም ስቶቭ — 7,500 ብር</option>
-        <option value="800" data-name="የስቶቭ ኮይል ቅያሬ">የስቶቭ ኮይል ቅያሬ — 800 ብር</option>
-      </select>
-
-      <div class="grid-2">
-        <div>
-          <label for="item-qty">ብዛት</label>
-          <input id="item-qty" type="number" min="1" value="1" />
-        </div>
-        <div>
-          <label for="paid-amount">ቅድሚያ ክፍያ (ብር)</label>
-          <input id="paid-amount" type="number" min="0" value="0" />
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label for="order-date-et">ያዘዙበት ቀን </label>
-          <input id="order-date-et" type="text" placeholder="ለምሳሌ፡ ታህሳስ 14/2019" />
-        </div>
-        <div>
-         <div class="grid-2">
-        <div>
-          <label for="pickup-date-et">መውሰድ የሚፈልጉበት ቀን </label>
-          <input id="pickup-date-et" type="text" placeholder= />
-        </div>
-        <div>
-       <div class="summary-box">
-        <div><span>ጠቅላላ ዋጋ፡</span><strong><span id="total-price">10500</span> ብር</strong></div>
-        <div><span>ቀሪ ክፍያ፡</span><strong class="remain-amount"><span id="remain-price">10500</span> ብር</strong></div>
-      </div>
-
-      <button id="send-wa-btn" type="button" class="btn-whatsapp">ትዕዛዝ ላክ</button>
-      <div id="wa-status" class="status-note"></div>
-    </section>
-
-    <section class="card" aria-label="አጠቃላይ የዋጋ ዝርዝር">
-      <h2>💰 አጠቃላይ የዋጋ ዝርዝር</h2>
-      <ul class="price-list">
-        <li><span>አዲስ ኖርማል ምጣድ</span><span class="price-tag">10500 ብር</span></li>
-        <li><span>አዲስ ተንቀሳቃሽ ምጣድ</span><span class="price-tag">15000 ብር</span></li>
-        <li><span>የምጣድ ሬዚስታንስ ቅያሬ</span><span class="price-tag">1,200 ብር</span></li>
-        <li><span>የምጣድ ሽክላ ቅያሬ</span><span class="price-tag">3000 ብር</span></li>
-        <li><span>ባለ 2 ሽክላ ኖርማል ስቶቭ</span><span class="price-tag">3200 ብር</span></li>
-        <li><span>የተቀላቀለ ኖርማል ስቶቭ</span><span class="price-tag">4000 ብር</span></li>
-        <li><span>DS Coil ስቶቭ</span><span class="price-tag">5000 ብር</span></li>
-        <li><span>የተቀላቀለ DS ስቶቭ</span><span class="price-tag">4500 ብር</span></li>
-        <li><span>ባለ 1 ስቶቭ</span><span class="price-tag">1800 ብር</span></li>
-        <li><span>ባለ 1DS Coil ስቶቭ</span><span class="price-tag">2500 ብር</span></li>
-        <li><span>የቁም ሽክላ ስቶቭ</span><span class="price-tag">7000 ብር</span></li>
-        <li><span>የተቀላቀለ የቁም ስቶቭ</span><span class="price-tag">7500 ብር</span></li>
-        <li><span>የስቶቭ ኮይል ቅያሬ</span><span class="price-tag">800 ብር</span></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">© Kedir Electric Work — ስልክ፡ 0935430659 / 0937252628</footer>
-
-  <script>
-    const KEDIR_WHATSAPP_PHONE = "251935430659";
-    const ORDERS = {
-      "101": { customer: "kedir", item: "አዲስ ኖርማል ምጣድ", status: "አልቋል መውሰድ ይችላሉ", total: 10500, paid: 5000, remaining: 5500 },
-      "102": { customer: "awol", item: "የስቶቭ ጥገና", status: "በመሰራት ላይ ነው", total: 1200, paid: 500, remaining: 700 }
-    };
-
-    function getEthiopianTimeNow() {
-      const now = new Date();
-      const etHoursTotal = (now.getUTCHours() + 3) % 24;
-      const hour12 = ((etHoursTotal + 6) % 12) || 12;
-      const mins = String(now.getUTCMinutes()).padStart(2, "0");
-      let period = "ጠዋት";
-      if (etHoursTotal >= 6 && etHoursTotal < 12) period = "ጠዋት";
-      else if (etHoursTotal >= 12 && etHoursTotal < 18) period = "ከሰዓት";
-      else if (etHoursTotal >= 18 && etHoursTotal < 21) period = "ምሽት";
-      else period = "ሌሊት";
-      return `${hour12}:${mins} ${period}`;
-    }
-
-    function searchOrder() {
-      const code = document.getElementById("order-code-input").value.trim();
-      const box = document.getElementById("order-result");
-      const order = ORDERS[code];
-      if (!code) { box.innerHTML = `<div class="error-msg">እባክዎ የትዕዛዝ ኮድ ያስገቡ።</div>`; return; }
-      if (!order) { box.innerHTML = `<div class="error-msg">ኮድ "${code}" አልተገኘም።</div>`; return; }
-      box.innerHTML = `
-        <div class="result-row"><span>ኮድ፡</span><strong>${code}</strong></div>
-        <div class="result-row"><span>ደንበኛ፡</span><strong>${order.customer}</strong></div>
-        <div class="result-row"><span>የእቃ አይነት፡</span><strong>${order.item}</strong></div>
-        <div class="result-row"><span>ሁኔታ፡</span><span class="status-ready">${order.status}</span></div>
-        <div class="result-row"><span>ጠቅላላ ዋጋ፡</span><strong>${order.total} ብር</strong></div>
-        <div class="result-row"><span>ቅድሚያ ክፍያ፡</span><strong>${order.paid} ብር</strong></div>
-        <div class="result-row"><span>ቀሪ ክፍያ፡</span><span class="remain-amount">${order.remaining} ብር</span></div>
-      `;
-    }
-
-    function updateOrderPrice() {
-      const select = document.getElementById("item-select");
-      const unitPrice = Number(select.value) || 0;
-      const qty = Math.max(1, Number(document.getElementById("item-qty").value) || 1);
-      const paid = Math.max(0, Number(document.getElementById("paid-amount").value) || 0);
-      const total = unitPrice * qty;
-      const remain = Math.max(0, total - paid);
-      document.getElementById("total-price").textContent = total;
-      document.getElementById("remain-price").textContent = remain;
-    }
-
-    function sendOrderToWhatsApp() {
-      const statusEl = document.getElementById("wa-status");
-      const name = document.getElementById("cust-name").value.trim() || "ያልተጠቀሰ";
-      const phone = document.getElementById("cust-phone").value.trim() || "ያልተጠቀሰ";
-      const select = document.getElementById("item-select");
-      const itemName = select.options[select.selectedIndex].dataset.name;
-      const qty = Math.max(1, Number(document.getElementById("item-qty").value) || 1);
-      const paid = Math.max(0, Number(document.getElementById("paid-amount").value) || 0);
-      const total = document.getElementById("total-price").textContent;
-      const remain = document.getElementById("remain-price").textContent;
-      const orderDateEt = document.getElementById("order-date-et").value.trim() || "የዛሬ (ኢትዮጵያ)";
-      const orderTimeEt = document.getElementById("order-time-et").value.trim() || getEthiopianTimeNow();
-      const pickupDateEt = document.getElementById("pickup-date-et").value.trim() || "ያልተጠቀሰ";
-      const pickupTimeEt = document.getElementById("pickup-time-et").value.trim() || "ያልተጠቀሰ";
-      const note = document.getElementById("order-note").value.trim() || "የለም";
-
-      const message =
-        `⚡ አዲስ ትዕዛዝ - Kedir Electric Work\n` +
-        `👤 ስም: ${name}\n` +
-        `📞 ስልክ: ${phone}\n` +
-        `🛠 እቃ/አገልግሎት: ${itemName}\n` +
-        `🔢 ብዛት: ${qty}\n` +
-        `💰 ጠቅላላ: ${total} ብር | ቅድሚያ: ${paid} ብር | ቀሪ: ${remain} ብር\n` +
-        `📅 ያዘዙበት: ${orderDateEt} (${orderTimeEt} - በኛ አቆጣጠር)\n` +
-        `📦 መውሰድ የሚፈልጉት: ${pickupDateEt} (${pickupTimeEt} - በኛ አቆጣጠር)\n` +
-        `👌እኛን ስለመረጡ እናመሰግናለን ${note}`;
-
-      window.open(`https://wa.me/${KEDIR_WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`, "_blank");
-      statusEl.textContent = "WhatsApp መልዕክት ተዘጋጅቷል — መላኩን ያረጋግጡ።";
-    }
-
-    document.getElementById("search-order-btn").addEventListener("click", searchOrder);
-    document.getElementById("order-code-input").addEventListener("keydown", (e) => { if (e.key === "Enter") searchOrder(); });
-    document.getElementById("item-select").addEventListener("change", updateOrderPrice);
-    document.getElementById("item-qty").addEventListener("input", updateOrderPrice);
-    document.getElementById("paid-amount").addEventListener("input", updateOrderPrice);
-    document.getElementById("send-wa-btn").addEventListener("click", sendOrderToWhatsApp);
-
-    document.getElementById("order-time-et").value = getEthiopianTimeNow();
-    document.getElementById("order-code-input").value = "101";
-    searchOrder();
-    updateOrderPrice();
-  </script>
-</body>
-</html>
+    <div class="card">
+      <h2>💰 አጠቃላይ
