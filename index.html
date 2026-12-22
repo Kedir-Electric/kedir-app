@@ -92,10 +92,99 @@
       <p class="hint">በደረሰኝዎ ላይ ያለውን ኮድ ያስገቡ (ለምሳሌ፡ 05፣ 101፣ 102፣ 103)</p>
       <div class="search-box">
         <input type="text" id="codeInput" placeholder="ኮድ ያስገቡ (ምሳሌ: 101)">
-        <button type="button" onclick="checkStatus()">ፈልግ</button>
+        <button type="button" id="searchBtn">ፈልግ</button>
       </div>
       <div id="resultBox" class="result"></div>
     </div>
 
     <div class="card">
-      <h2>💰 አጠቃላይ
+      <h2>💰 አጠቃላይ የዋጋ ዝርዝር</h2>
+      <div id="priceList"></div>
+    </div>
+
+    <div class="footer">
+      © Kedir Electric — ጥራት ያለው የኤሌክትሪክ ምጣድና ስቶቭ አገልግሎት
+    </div>
+  </div>
+
+  <script>
+    const orders = {
+      "05":  { name: "ጀማል",           item: "አዲስ ኖርማል ምጣድ",       status: "ገና አልተጀመረም", total: 10500, deposit: 0 },
+      "101": { name: "አበበ ከበደ",      item: "የኤሌክትሪክ ምጣድ",        status: "አልቋል",          total: 1200,  deposit: 500 },
+      "102": { name: "ሰላማዊት ታደሰ",  item: "ባለ 2 ሽክላ ስቶቭ",        status: "በመሰራት ላይ",    total: 3200,  deposit: 1000 },
+      "103": { name: "ዳዊት መኮንን",    item: "DS Coil ስቶቭ",           status: "አልቋል",          total: 5000,  deposit: 5000 }
+    };
+
+    const prices = [
+      { name: "አዲስ ኖርማል ምጣድ",       price: "10500 ብር" },
+      { name: "አዲስ ተንቀሳቃሽ ምጣድ",     price: "15000 ብር" },
+      { name: "የምጣድ ሬዚስታንስ ቅያሬ",    price: "650 - 1200 ብር" },
+      { name: "የምጣድ ሽክላ ቅያሬ",         price: "3000 ብር" },
+      { name: "ባለ 2 ሽክላ ኖርማል ስቶቭ",   price: "3200 ብር" },
+      { name: "የተቀላቀለ ኖርማል ስቶቭ",    price: "4000 ብር" },
+      { name: "DS Coil ስቶቭ",            price: "5000 ብር" },
+      { name: "የተቀላቀለ DS ስቶቭ",         price: "4500 ብር" }
+    ];
+
+    function renderPrices() {
+      const priceListEl = document.getElementById("priceList");
+      if (!priceListEl) return;
+      priceListEl.innerHTML = prices.map(p => `
+        <div class="price-item">
+          <span>${p.name}</span>
+          <span class="price-val">${p.price}</span>
+        </div>
+      `).join("");
+    }
+
+    function getStatusBadge(statusText) {
+      const s = (statusText || "").trim();
+      if (s === "አልቋል" || s.includes("ዝግጁ") || s.includes("ተጠናቆ") || s.includes("ተዘጋጅቷል")) {
+        return `<span class="badge badge-done">አልቋል</span>`;
+      }
+      if (s === "በመሰራት ላይ" || s.includes("ጥገና") || s.includes("ሂደት")) {
+        return `<span class="badge badge-progress">በመሰራት ላይ</span>`;
+      }
+      return `<span class="badge badge-not-started">ገና አልተጀመረም</span>`;
+    }
+
+    function checkStatus() {
+      const inputEl = document.getElementById("codeInput");
+      const box = document.getElementById("resultBox");
+      if (!inputEl || !box) return;
+
+      const code = inputEl.value.trim();
+      if (!code) return;
+
+      const order = orders[code];
+      box.style.display = "block";
+
+      if (!order) {
+        box.innerHTML = `<div class="not-found"><strong>ኮድ ${code} አልተገኘም።</strong> እባክዎ ኮዱን በትክክል ያረጋግጡ።</div>`;
+        return;
+      }
+
+      const total = Number(order.total) || 0;
+      const deposit = Number(order.deposit) || 0;
+      const remaining = Math.max(0, total - deposit);
+
+      box.innerHTML = `
+        <div class="order-card">
+          <div class="row"><span>ኮድ፡</span><strong>${code}</strong></div>
+          <div class="row"><span>ደንበኛ፡</span><strong>${order.name}</strong></div>
+          <div class="row"><span>የእቃው አይነት፡</span><strong>${order.item}</strong></div>
+          <div class="row"><span>ሁኔታ፡</span>${getStatusBadge(order.status)}</div>
+          <div class="row"><span>ጠቅላላ ዋጋ፡</span><strong>${total} ብር</strong></div>
+          <div class="row"><span>የተከፈለ ቀብዲ፡</span><strong>${deposit} ብር</strong></div>
+          <div class="row"><span>ቀሪ ክፍያ፡</span><strong style="color:#dc2626;">${remaining} ብር</strong></div>
+        </div>`;
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", checkStatus);
+    document.getElementById("codeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") checkStatus();
+    });
+    renderPrices();
+  </script>
+</body>
+</html>
