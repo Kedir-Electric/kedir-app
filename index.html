@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedir Electric</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 16px; background: #eef3f9; color: #0f172a; }
+    .container { max-width: 480px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #fff; padding: 22px 16px; border-radius: 16px; text-align: center;
+      margin-bottom: 16px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    }
+    .header h1 { margin: 0 0 6px; font-size: 24px; }
+    .header p { margin: 0 0 14px; font-size: 14px; opacity: 0.92; }
+    .card {
+      background: #fff; padding: 18px; border-radius: 14px;
+      margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; color: #1e3a8a; }
+    .legend { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+    .badge-done { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-progress { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .badge-not-started { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .search-box { display: flex; gap: 8px; }
+    .search-box input {
+      flex: 1; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 15px; background: #f8fafc;
+    }
+    .search-box button {
+      background: #2563eb; color: #fff; border: none; padding: 0 18px;
+      border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    .result { margin-top: 14px; }
+    .order-card {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 14px;
+    }
+    .row:last-child { border-bottom: none; }
+    .not-found {
+      background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;
+      padding: 12px; border-radius: 10px; font-size: 14px;
+    }
+    .form-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #0f172a; }
+    .form-sub { margin: 0 0 14px; font-size: 13px; color: #475569; line-height: 1.5; }
+    .form-card label {
+      display: block; font-size: 13px; font-weight: 700; margin: 12px 0 5px; color: #0f172a;
+    }
+    .req { color: #dc2626; }
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 14px; background: #fff; color: #0f172a;
+    }
+    .eth-date-badge {
+      margin-top: 6px; padding: 6px 10px; border-radius: 8px;
+      background: #eff6ff; border: 1px solid #bfdbfe; font-size: 13px;
+      font-weight: 700; color: #1d4ed8;
+    }
+    .auto-total-box {
+      margin-top: 10px; padding: 11px 12px; border-radius: 10px;
+      background: #eff6ff; border: 1px solid #bfdbfe; font-size: 14px;
+      font-weight: 700; color: #1e3a8a;
+    }
+    .form-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .send-tg-btn {
+      flex: 1; background: #0284c7; color: #fff; border: none; padding: 12px;
+      border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    .cancel-btn {
+      background: #e2e8f0; color: #0f172a; border: none; padding: 12px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .confirm-box {
+      display: none; background: #f0fdf4; border: 1.5px solid #22c55e;
+      border-radius: 12px; padding: 16px; margin-top: 6px;
+    }
+    .confirm-title {
+      margin: 0 0 10px; color: #166534; font-size: 17px; font-weight: 800; text-align: center;
+    }
+    .confirm-code-wrap {
+      background: #fff; border: 1px dashed #16a34a; border-radius: 10px;
+      padding: 10px; text-align: center; margin-bottom: 12px;
+    }
+    .confirm-code-label { font-size: 12.5px; color: #475569; margin-bottom: 3px; }
+    .confirm-code { font-size: 24px; font-weight: 800; color: #1d4ed8; letter-spacing: 1px; }
+    .confirm-summary {
+      background: #fff; border: 1px solid #dcfce7; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .confirm-summary .row { font-size: 13.5px; padding: 6px 0; align-items: flex-start; }
+    .confirm-summary .row span { white-space: nowrap; color: #475569; }
+    .confirm-summary .row strong { text-align: right; }
+    .confirm-next {
+      font-size: 13px; color: #1e293b; background: #eff6ff;
+      border-left: 3px solid #2563eb; padding: 8px 10px; border-radius: 6px;
+      line-height: 1.45; margin-bottom: 14px;
+    }
+    .confirm-actions { display: flex; gap: 8px; }
+    .copy-btn {
+      flex: 1; background: #2563eb; color: #fff; border: none; padding: 11px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .new-order-btn {
+      flex: 1; background: #16a34a; color: #fff; border: none; padding: 11px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .price-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-size: 15px;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-val { font-weight: 700; color: #1d4ed8; white-space: nowrap; }
+
+    /* Gallery / Proof Styles */
+    .gallery-sub {
+      margin: 0 0 12px; font-size: 13px; color: #475569; line-height: 1.5;
+    }
+    .filter-buttons {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .filter-btn {
+      background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #2563eb; color: #fff; border-color: #2563eb;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .gallery-item {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .gallery-item img {
+      width: 100%; height: 128px; object-fit: cover; display: block; background: #cbd5e1;
+    }
+    .item-info { padding: 9px; flex: 1; display: flex; flex-direction: column; }
+    .item-info h3 { margin: 0 0 4px; font-size: 13px; color: #0f172a; line-height: 1.3; }
+    .item-info p { margin: 0; font-size: 11.5px; color: #475569; line-height: 1.4; }
+    .tiktok-btn {
+      display: inline-block; margin-top: 8px; align-self: flex-start;
+      background: #0f172a; color: #fff; text-decoration: none;
+      font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 7px;
+    }
+    .gallery-footer-link {
+      margin-top: 12px; text-align: center;
+    }
+    .gallery-footer-link a {
+      display: inline-block; background: #0f172a; color: #fff; text-decoration: none;
+      padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    }
+
+    .footer-highlight {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff; border-radius: 16px; padding: 16px; margin: 18px 0 28px;
+      text-align: center; box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .footer-phones {
+      font-size: 14px; font-weight: 700; letter-spacing: 0.2px;
+      color: #fef08a; margin-bottom: 10px;
+    }
+    .footer-phones a { color: #fef08a; text-decoration: underline; }
+    .footer-actions { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+    .footer-btn {
+      background: rgba(255, 255, 255, 0.16); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3); padding: 8px 14px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .footer-copy {
+      font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+      padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚡ Kedir Electric</h1>
+      <p>የኤሌክትሪክ ዝርጋታ ፣ ምጣድ እና ስቶቭ ማምረቻና ጥገና</p>
+    </div>
+
+    <div class="card">
+      <h2>🔍 የእቃውን ሁኔታ ይፈትሹ</h2>
+      <div class="legend" aria-hidden="true">
+        <span class="badge badge-done">አልቋል</span>
+        <span class="badge badge-progress">በመሰራት ላይ</span>
+        <span class="badge badge-not-started">ገና አልተጀመረም</span>
+      </div>
+      <div class="search-box">
+        <input id="codeInput" placeholder="ኮድ (05, 101, 102, 103)">
+        <button type="button" onclick="checkOrder()">ፈልግ</button>
+      </div>
+      <div id="resultBox" class="result"></div>
+    </div>
+
+    <div id="orderFormCard" class="card form-card">
+      <h2 class="form-title">📝 የትዕዛዝ ፎርም</h2>
+      <p id="formSubText" class="form-sub">አዲስ ምጣድ/ስቶቭ ለማዘዝ ወይም ጥገና ለመጠየቅ ከታች ያሉትን መረጃዎች ይሙሉ።</p>
+
+      <form id="orderForm" onsubmit="sendOrderToTelegram(event)">
+        <label for="custName">ሙሉ ስም <span class="req">*</span></label>
+        <input id="custName" required placeholder="ስም">
+
+        <label for="custPhone">ስልክ ቁጥር <span class="req">*</span></label>
+        <input id="custPhone" type="tel" required placeholder="09... ወይም 07...">
+
+        <label for="custAddress">አድራሻ <span class="req">*</span></label>
+        <input id="custAddress" required placeholder="ከተማ / ሰፈር / ልዩ ስም">
+
+        <label for="custItem">ምን እንደሚፈልጉ <span class="req">*</span></label>
+        <select id="custItem" required onchange="updateAutoTotal()">
+          <option value="" disabled selected>ይምረጡ...</option>
+          <option value="አዲስ ኖርማል ምጣድ (10500 ብር)">አዲስ ኖርማል ምጣድ — 10500 ብር</option>
+          <option value="አዲስ ተንቀሳቃሽ ምጣድ (15000 ብር)">አዲስ ተንቀሳቃሽ ምጣድ — 15000 ብር</option>
+          <option value="አዲስ ተለጣፊ ምጣድ (17000 ብር)">አዲስ ተለጣፊ ምጣድ — 17000 ብር</option>
+          <option value="የምጣድ ሬዚስታንስ ቅያሬ (1200 ብር)">የምጣድ ሬዚስታንስ ቅያሬ — 1200 ብር</option>
+          <option value="የምጣድ ሽክላ ቅያሬ (3000 ብር)">የምጣድ ሽክላ ቅያሬ — 3000 ብር</option>
+          <option value="ባለ 2 ሽክላ ኖርማል ስቶቭ (3400 ብር)">ባለ 2 ሽክላ ኖርማል ስቶቭ — 3400 ብር</option>
+          <option value="የተቀላቀለ ኖርማል ስቶቭ (3800ብር)">የተቀላቀለ ኖርማል ስቶቭ — 3800 ብር</option>
+          <option value="DS Coil ስቶቭ (5000 ብር)">DS Coil ስቶቭ — 5000 ብር</option>
+          <option value="የተቀላቀለ DS ስቶቭ (4500 ብር)">የተቀላቀለ DS ስቶቭ — 4500 ብር</option>
+          <option value="የጥገና ጥያቄ">የጥገና ጥያቄ</option>
+        </select>
+
+        <label for="custQty">ብዛት <span class="req">*</span></label>
+        <input id="custQty" type="number" min="1" value="1" required oninput="updateAutoTotal()">
+
+        <div id="autoTotalBox" class="auto-total-box">💰 ግምታዊ ጠቅላላ ዋጋ: —</div>
+
+        <label for="orderDate">መቼ እንደታዘዘ (የትዕዛዝ ቀን) <span class="req">*</span></label>
+        <input id="orderDate" type="date" required onchange="updateEthDateDisplays()">
+        <div id="ethOrderDateBadge" class="eth-date-badge">🇪🇹 የትዕዛዝ ቀን (ኢ.አ): በመጫን ላይ...</div>
+
+        <label for="pickupDate">መቼ መውሰድ እንደሚፈልጉ <span class="req">*</span></label>
+        <input id="pickupDate" type="date" required onchange="updateEthDateDisplays()">
+        <div id="ethPickupDateBadge" class="eth-date-badge">🇪🇹 መውሰጃ ቀን (ኢ.አ): ቀን ይምረጡ</div>
+
+        <label for="custNote">ተጨማሪ ትዕዛዝ</label>
+        <textarea id="custNote" rows="2" placeholder="ተጨማሪ ዝርዝር ወይም የጥገና ሁኔታ"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" id="submitOrderBtn" class="send-tg-btn">ትዕዛዝ ላክ</button>
+          <button type="button" class="cancel-btn" onclick="closeOrderForm()">ዝጋ</button>
+        </div>
+      </form>
+
+      <div id="orderConfirmation" class="confirm-box">
+        <div class="confirm-title">✅ ትዕዛዝዎ በተሳካ ሁኔታ ደርሶናል!</div>
+        <div class="confirm-code-wrap">
+          <div class="confirm-code-label">የትዕዛዝ ቁጥርዎ (Order Code)</div>
+          <div id="confirmCode" class="confirm-code">---</div>
+        </div>
+        <div class="confirm-summary">
+          <div class="row"><span>ሙሉ ስም</span><strong id="confirmName">-</strong></div>
+          <div class="row"><span>የሚፈለገው ነገር</span><strong id="confirmItem">-</strong></div>
+          <div class="row"><span>ብዛት</span><strong id="confirmQty">-</strong></div>
+        </div>
+        <div class="confirm-next">
+          📞 በቅርቡ በስልክ እናገኝዎታለን። የእቃዎን ሁኔታ በቀጥታ ከላይ ባለው የፍለጋ ሳጥን ለማየት ይህንን ኮድ ይጠቀሙ።
+        </div>
+        <div class="confirm-actions">
+          <button type="button" id="copyCodeBtn" class="copy-btn" onclick="copyOrderCode()">📋 ኮድ ቅዳ</button>
+          <button type="button" class="new-order-btn" onclick="startNewOrder()">➕ አዲስ ትዕዛዝ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💰 አጠቃላይ የዋጋ ዝርዝር</h2>
+      <div class="price-item"><span>አዲስ ኖርማል ምጣድ</span><span class="price-val">10500 ብር</span></div>
+      <div class="price-item"><span>አዲስ ተንቀሳቃሽ ምጣድ</span><span class="price-val">15000 ብር</span></div>
+      <div class="price-item"><span>አዲስ ተለጣፊ ምጣድ</span><span class="price-val">17000 ብር</span></div>
+      <div class="price-item"><span>የምጣድ ሬዚስተር ቅያሬ</span><span class="price-val">1200 ብር</span></div>
+      <div class="price-item"><span>የምጣድ ሽክላ ቅያሬ</span><span class="price-val">3000 ብር</span></div>
+      <div class="price-item"><span>ባለ 2 ሽክላ ኖርማል ስቶቭ</span><span class="price-val">3400 ብር</span></div>
+      <div class="price-item"><span>የተቀላቀለ ኖርማል ስቶቭ</span><span class="price-val">3800 ብር</span></div>
+      <div class="price-item"><span>DS Coil ስቶቭ</span><span class="price-val">5000 ብር</span></div>
+      <div class="price-item"><span>የተቀላቀለ DS ስቶቭ</span><span class="price-val">4500 ብር</span></div>
+    </div>
+
+    <!-- የተጠናቀቁ ሥራዎች ማሳያ (Gallery / Proof) -->
+    <div class="card">
+      <h2>🛠️ የተጠናቀቁ ሥራዎች ማሳያ</h2>
+      <p class="gallery-sub">በቅርቡ የተሠሩ የምጣድ፣ የስቶቭ፣ የDB ዝርጋታ ሥራዎች እና የቲክቶክ ትምህርታዊ ቪዲዮዎች።</p>
+
+      <div class="filter-buttons">
+        <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">ሁሉም</button>
+        <button type="button" class="filter-btn" onclick="filterGallery('mitad', this)">ምጣድ</button>
+        <button type="button" class="filter-btn" onclick="filterGallery('stove', this)">ስቶቭ</button>
+        <button type="button" class="filter-btn" onclick="filterGallery('wiring', this)">DB & ዝርጋታ</button>
+        <button type="button" class="filter-btn" onclick="filterGallery('video', this)">ቪዲዮዎች</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- ምጣድ 1 -->
+        <div class="gallery-item mitad">
+          <img src="images/17365.jpg" alt="የኤሌክትሪክ ምጣድ">
+          <div class="item-info">
+            <h3>የኤሌክትሪክ ምጣድ</h3>
+            <p>የተስተካከለ ስዊችና ገመድ ያለው ምጣድ።</p>
+          </div>
+        </div>
+
+        <!-- ምጣድ 2 -->
+        <div class="gallery-item mitad">
+          <img src="images/17388.jpg" alt="ሰማያዊ ምጣድ / ሞዴል ፎርጅ">
+          <div class="item-info">
+            <h3>ሞዴል ፎርጅ ምጣድ</h3>
+            <p>ጥራት ያለው ሽፋንና አሠራር።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 1 -->
+        <div class="gallery-item wiring">
+          <img src="images/17366.jpg" alt="የ DB እና የመከለያ ሳጥን ዝርጋታ">
+          <div class="item-info">
+            <h3>DB እና መከለያ ዝርጋታ</h3>
+            <p>ደህንነቱ የተጠበቀ የቤት ኤሌክትሪክ ሳጥን።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 2 -->
+        <div class="gallery-item wiring video">
+          <img src="images/1780.jpg" alt="የ DB እና የመብራት ዝርጋታ ቦርድ">
+          <div class="item-info">
+            <h3>DB &amp; Conduit ቦርድ</h3>
+            <p>የ breaker፣ junction box እና የመብራት ዝርጋታ።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 3 -->
+        <div class="gallery-item wiring">
+          <img src="images/1781.jpg" alt="የስዊች እና ጀንክሽን ቦክስ ዝርጋታ">
+          <div class="item-info">
+            <h3>Switch &amp; JB ዝርጋታ</h3>
+            <p>የመኖሪያ ቤት ዝርጋታ ልምምድ ቦርድ።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 4 -->
+        <div class="gallery-item wiring">
+          <img src="images/1782.jpg" alt="የ breaker እና 3-lamp ሙከራ">
+          <div class="item-info">
+            <h3>3-Lamp DB ሙከራ</h3>
+            <p>የ breaker እና የወረዳ ማረጋገጫ ዝርጋታ።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 5 -->
+        <div class="gallery-item wiring">
+          <img src="images/812.jpg" alt="የመብራትና ስዊች ዝርጋታ ቦርድ">
+          <div class="item-info">
+            <h3>የዝርጋታ ቦርድ ማሳያ</h3>
+            <p>የስዊችና የገመድ አደራደር ሥራ።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 6 -->
+        <div class="gallery-item wiring video">
+          <img src="images/783.jpg" alt="የ DB ዋይሪንግ ዳያግራም">
+          <div class="item-info">
+            <h3>DB Wiring Diagram</h3>
+            <p>25A main፣ lamp፣ bell፣ fan እና socket ንድፍ።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 7 -->
+        <div class="gallery-item wiring">
+          <img src="images/752.jpg" alt="የ SDB ንድፍ እና ማስታወሻ">
+          <div class="item-info">
+            <h3>SDB Schematic</h3>
+            <p>የመቆጣጠሪያና የወረዳ ንድፍ ዝግጅት።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 8 -->
+        <div class="gallery-item wiring">
+          <img src="images/753.jpg" alt="CON BEI 3 የፕሮጀክት ንድፍ">
+          <div class="item-info">
+            <h3>CON BEI 3 Layout</h3>
+            <p>የፕሮጀክት ዝርጋታ ንድፍና ምልክቶች።</p>
+          </div>
+        </div>
+
+        <!-- DB & ዝርጋታ 9 -->
+        <div class="gallery-item wiring">
+          <img src="images/754.jpg" alt="CON BEI 2 የዝርጋታ ንድፍና ዕቃ ዝርዝር">
+          <div class="item-info">
+            <h3>CON BEI 2 Plan &amp; BoM</h3>
+            <p>የ DB፣ conduit እና የዕቃ ዝርዝር ዝግጅት።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 1: ባለ ካቢኔ ስቶቭ -->
+        <div class="gallery-item stove">
+          <img src="images/15247.jpg" alt="ባለ ካቢኔ ስቶቭ">
+          <div class="item-info">
+            <h3>ባለ ካቢኔ ስቶቭ</h3>
+            <p>ጠንካራ ብረት እና ባለ 2 ሽክላ ዲዛይን።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 2: የተቀላቀሉ ስቶቮች (TikTok Proof) -->
+        <div class="gallery-item stove video">
+          <img src="images/15088.jpg" alt="የተቀላቀሉ ባለ 2 ሽክላ ስቶቮች">
+          <div class="item-info">
+            <h3>የተቀላቀለ ስቶቭ</h3>
+            <p>ኮይል እና ሽክላ የተቀላቀለ አሠራር።</p>
+            <a href="https://www.tiktok.com/@kedirelectricwork" target="_blank" class="tiktok-btn">▶ ይመልከቱ</a>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 3: ሰማያዊ DS Coil ስቶቭ -->
+        <div class="gallery-item stove">
+          <img src="images/15783.jpg" alt="DS Coil ስቶቭ">
+          <div class="item-info">
+            <h3>DS Coil ስቶቭ</h3>
+            <p>ባለ 2 DS ኮይል ፈጣን ማሞቂያ ስቶቭ።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 4: ሲልቨር DS Coil ስቶቭ -->
+        <div class="gallery-item stove">
+          <img src="images/15784.jpg" alt="ሲልቨር DS ስቶቭ">
+          <div class="item-info">
+            <h3>ሲልቨር DS ስቶቭ</h3>
+            <p>የአመላካች መብራት ያለው DS ስቶቭ።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 5: የተቀላቀለ ሽክላ & DS -->
+        <div class="gallery-item stove">
+          <img src="images/15785.jpg" alt="የተቀላቀለ DS እና ሽክላ ስቶቭ">
+          <div class="item-info">
+            <h3>የተቀላቀለ DS ስቶቭ</h3>
+            <p>የተስተካከለ ስዊችና ሽክላ ጥገና/ማምረቻ።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 6: የስቶቭ ስብስብ -->
+        <div class="gallery-item stove">
+          <img src="images/14818.jpg" alt="የካቢኔ እና DS ስቶቭ ስብስብ">
+          <div class="item-info">
+            <h3>የስቶቭ ስብስብ</h3>
+            <p>ለቤትና ለንግድ የተዘጋጁ የተለያዩ ሞዴሎች።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 7: ባለ ካቢኔ ኖርማል/DS ስቶቭ -->
+        <div class="gallery-item stove">
+          <img src="images/14844.jpg" alt="ባለ ካቢኔ የተቀላቀለ ስቶቭ">
+          <div class="item-info">
+            <h3>ካቢኔ የተቀላቀለ ስቶቭ</h3>
+            <p>ሰፊ ማከማቻና ደህንነቱ የተጠበቀ ሽቦ አሠራር።</p>
+          </div>
+        </div>
+
+        <!-- ስቶቭ 8: የቲክቶክ ማሳያ ስቶቭ -->
+        <div class="gallery-item stove video">
+          <img src="images/watermarked_img_1042187643711711911.jpg" alt="የስቶቭ ማሳያ">
+          <div class="item-info">
+            <h3>የስቶቭ ማሳያ</h3>
+            <p>በቲክቶክ የተጋሩ የሥራ ውጤቶች።</p>
+            <a href="https://www.tiktok.com/@kedirelectricwork" target="_blank" class="tiktok-btn">▶ ይመልከቱ</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-footer-link">
+        <a href="https://www.tiktok.com/@kedirelectricwork" target="_blank">🎵 ሁሉንም ቪዲዮዎች በቲክቶክ ይመልከቱ</a>
+      </div>
+    </div>
+
+    <div class="footer-highlight">
+      <div class="footer-phones">
+        📞 <a href="tel:0935430659">0935430659</a> / <a href="tel:0937252628">0937252628</a> — እኛን ስለመረጡ እናመሰግናለን
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="copyAppLinkBtn" class="footer-btn" onclick="copyAppLink()">🔗 ሊንክ ቅዳ</button>
+      </div>
+      <div class="footer-copy">© Kedir Electric — ጥራት ያለው የኤሌክትሪክ ምጣድና ስቶቭ አገልግሎት</div>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_BOT_TOKEN = "8904677788:AAFA7t6r1Oe6EQnWeNKenu27JybpWiBQwNw".trim();
+    const TELEGRAM_CHAT_ID = "336058371".trim();
+    const APPS_SCRIPT_URL = "".trim();
+
+    const orders = {
+      "05":  { name: "kedir",  phone: "-", item: "አዲስ ኖርማል ምጣድ", status: "ገና አልተጀመረም", total: 10500, deposit: 0 },
+      "101": { name: "awol",   phone: "-", item: "የኤሌክትሪክ ምጣድ",  status: "አልቋል",          total: 1200,  deposit: 500 },
+      "102": { name: "rahmet", phone: "-", item: "ባለ 2 ሽክላ ስቶቭ",  status: "በመሰራት ላይ",    total: 3800,  deposit: 1000 },
+      "103": { name: "hassen", phone: "-", item: "DS Coil ስቶቭ",     status: "አልቋል",          total: 5000,  deposit: 5000 }
+    };
+
+    try {
+      const savedOrders = JSON.parse(localStorage.getItem("kedir_local_orders") || "{}");
+      Object.assign(orders, savedOrders);
+    } catch (e) {}
+
+    function filterGallery(category, button) {
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      if (button) button.classList.add("active");
+
+      const items = document.querySelectorAll(".gallery-item");
+      items.forEach(item => {
+        if (category === "all" || item.classList.contains(category)) {
+          item.style.display = "flex";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    function hasSheetUrl() {
+      return Boolean(APPS_SCRIPT_URL);
+    }
+
+    async function syncOrderToSheet(payload) {
+      if (!hasSheetUrl()) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("Sheet sync failed:", err);
+      }
+    }
+
+    function copyAppLink() {
+      const url = window.location.href;
+      const btn = document.getElementById("copyAppLinkBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.textContent = "✅ ሊንክ ተቀድቷል!";
+          setTimeout(() => { btn.textContent = "🔗 ሊንክ ቅዳ"; }, 2000);
+        }).catch(() => fallbackCopy(url, btn, "🔗 ሊንክ ቅዳ"));
+      } else {
+        fallbackCopy(url, btn, "🔗 ሊንክ ቅዳ");
+      }
+    }
+
+    function getTodayDateValue() {
+      const now = new Date();
+      const offsetMs = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offsetMs).toISOString().split("T")[0];
+    }
+
+    function gregorianToEthiopian(dateStr) {
+      const parts = (dateStr || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      const [gy, gm, gd] = parts;
+      const gDate = new Date(Date.UTC(gy, gm - 1, gd));
+
+      const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      const ethNewYear = (y) => {
+        const day = isLeap(y + 1) ? 12 : 11;
+        return new Date(Date.UTC(y, 8, day));
+      };
+
+      let ethYear = gy - 8;
+      let newYear = ethNewYear(gy);
+      if (gDate < newYear) {
+        ethYear = gy - 9;
+        newYear = ethNewYear(gy - 1);
+      }
+
+      const diffDays = Math.floor((gDate - newYear) / 86400000);
+      const ethMonth = Math.floor(diffDays / 30) + 1;
+      const ethDay = (diffDays % 30) + 1;
+
+      const months = [
+        "መስከረም", "ጥቅምት", "ኅዳር", "ታኅሣሥ", "ጥር", "የካቲት",
+        "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜ"
+      ];
+      const monthName = months[ethMonth - 1] || "";
+      return {
+        year: ethYear,
+        month: ethMonth,
+        day: ethDay,
+        monthName,
+        short: `${String(ethDay).padStart(2, "0")}/${String(ethMonth).padStart(2, "0")}/${ethYear}`,
+        full: `${monthName} ${ethDay}, ${ethYear} ዓ.ም.`
+      };
+    }
+
+    function updateEthDateDisplays() {
+      const orderEl = document.getElementById("orderDate");
+      const pickupEl = document.getElementById("pickupDate");
+      const orderBadge = document.getElementById("ethOrderDateBadge");
+      const pickupBadge = document.getElementById("ethPickupDateBadge");
+
+      if (orderEl && orderBadge) {
+        const ethOrder = gregorianToEthiopian(orderEl.value);
+        orderBadge.textContent = ethOrder
+          ? `🇪🇹 የትዕዛዝ ቀን (ኢ.አ): ${ethOrder.full} (${ethOrder.short})`
+          : "🇪🇹 የትዕዛዝ ቀን (ኢ.አ): ቀን ይምረጡ";
+      }
+      if (pickupEl && pickupBadge) {
+        const ethPickup = gregorianToEthiopian(pickupEl.value);
+        pickupBadge.textContent = ethPickup
+          ? `🇪🇹 መውሰጃ ቀን (ኢ.አ): ${ethPickup.full} (${ethPickup.short})`
+          : "🇪🇹 መውሰጃ ቀን (ኢ.አ): ቀን ይምረጡ";
+      }
+    }
+
+    function setOrderDateToToday() {
+      const orderDateEl = document.getElementById("orderDate");
+      if (orderDateEl) orderDateEl.value = getTodayDateValue();
+      updateEthDateDisplays();
+    }
+
+    function extractUnitPrice(itemText) {
+      const match = (itemText || "").match(/(\d+)\s*ብር/);
+      return match ? parseInt(match[1], 10) : 0;
+    }
+
+    function updateAutoTotal() {
+      const item = document.getElementById("custItem").value;
+      const qty = Math.max(1, parseInt(document.getElementById("custQty").value, 10) || 1);
+      const box = document.getElementById("autoTotalBox");
+      if (!box) return;
+      if (!item) {
+        box.textContent = "💰 ግምታዊ ጠቅላላ ዋጋ: —";
+        return;
+      }
+      if (item.includes("ጥገና")) {
+        box.textContent = "💰 ግምታዊ ጠቅላላ ዋጋ: ከምርመራ በኋላ ይወሰናል";
+        return;
+      }
+      const total = extractUnitPrice(item) * qty;
+      box.textContent = `💰 ግምታዊ ጠቅላላ ዋጋ: ${total.toLocaleString()} ብር`;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setOrderDateToToday();
+      updateAutoTotal();
+    });
+
+    function generateNextOrderCode() {
+      const nums = Object.keys(orders)
+        .map(k => parseInt(k, 10))
+        .filter(n => !isNaN(n) && n >= 100);
+      const maxNum = nums.length ? Math.max(...nums) : 103;
+      return String(maxNum + 1);
+    }
+
+    function openOrderForm() {
+      const card = document.getElementById("orderFormCard");
+      if (!card) return;
+      card.style.display = "block";
+      setOrderDateToToday();
+      updateAutoTotal();
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeOrderForm() {
+      const card = document.getElementById("orderFormCard");
+      if (card) card.style.display = "none";
+    }
+
+    function showConfirmation(orderCode, name, item, qty) {
+      document.getElementById("confirmCode").textContent = orderCode;
+      document.getElementById("confirmName").textContent = name;
+      document.getElementById("confirmItem").textContent = item;
+      document.getElementById("confirmQty").textContent = qty;
+      document.getElementById("orderForm").style.display = "none";
+      document.getElementById("formSubText").style.display = "none";
+      const confirmBox = document.getElementById("orderConfirmation");
+      confirmBox.style.display = "block";
+      confirmBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("copyCodeBtn").textContent = "📋 ኮድ ቅዳ";
+    }
+
+    function copyOrderCode() {
+      const code = document.getElementById("confirmCode").textContent.trim();
+      const btn = document.getElementById("copyCodeBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = "✅ ተቀድቷል!";
+          setTimeout(() => { btn.textContent = "📋 ኮድ ቅዳ"; }, 2000);
+        }).catch(() => fallbackCopy(code, btn, "📋 ኮድ ቅዳ"));
+      } else {
+        fallbackCopy(code, btn, "📋 ኮድ ቅዳ");
+      }
+    }
+
+    function fallbackCopy(text, btn, defaultText) {
+      const temp = document.createElement("input");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      btn.textContent = "✅ ተቀድቷል!";
+      setTimeout(() => { btn.textContent = defaultText; }, 2000);
+    }
+
+    function startNewOrder() {
+      document.getElementById("orderForm").reset();
+      setOrderDateToToday();
+      updateAutoTotal();
+      document.getElementById("orderConfirmation").style.display = "none";
+      document.getElementById("orderForm").style.display = "block";
+      document.getElementById("formSubText").style.display = "block";
+      document.getElementById("orderFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function sendOrderToTelegram(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitOrderBtn");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const item = document.getElementById("custItem").value;
+      const qty = Math.max(1, parseInt(document.getElementById("custQty").value, 10) || 1);
+      const orderDate = document.getElementById("orderDate").value || getTodayDateValue();
+      const pickupDate = document.getElementById("pickupDate").value;
+      const note = document.getElementById("custNote").value.trim();
+
+      const ethOrder = gregorianToEthiopian(orderDate);
+      const ethPickup = gregorianToEthiopian(pickupDate);
+      const ethOrderText = ethOrder ? `${ethOrder.full} (${ethOrder.short})` : orderDate;
+      const ethPickupText = ethPickup ? `${ethPickup.full} (${ethPickup.short})` : pickupDate;
+
+      const total = item.includes("ጥገና") ? 0 : extractUnitPrice(item) * qty;
+      const totalText = item.includes("ጥገና") ? "ከምርመራ በኋላ ይወሰናል" : `${total.toLocaleString()} ብር`;
+      const orderCode = generateNextOrderCode();
+
+      const text =
+        "🔔 አዲስ የትዕዛዝ ፎርም — Kedir Electric\n" +
+        "🆔 የትዕዛዝ ቁጥር: " + orderCode + "\n" +
+        "👤 ሙሉ ስም: " + name + "\n" +
+        "📞 ስልክ ቁጥር: " + phone + "\n" +
+        "📍 አድራሻ: " + address + "\n" +
+        "⚡ ምን እንደሚፈልጉ: " + item + "\n" +
+        "🔢 ብዛት: " + qty + "\n" +
+        "💰 ግምታዊ ጠቅላላ ዋጋ: " + totalText + "\n" +
+        "📅 የትዕዛዝ ቀን (ኢ.አ): " + ethOrderText + "\n" +
+        "📦 መውሰጃ ቀን (ኢ.አ): " + ethPickupText + "\n" +
+        "📝 ተጨማሪ ትዕዛዝ: " + (note || "-");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "በመላክ ላይ...";
+
+      try {
+        const res = await fetch(
+          `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: text })
+          }
+        );
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          const newOrderObj = {
+            name: name,
+            phone: phone,
+            item: item,
+            status: "ገና አልተጀመረም",
+            total: total,
+            deposit: 0
+          };
+          orders[orderCode] = newOrderObj;
+          try {
+            const savedOrders = JSON.parse(localStorage.getItem("kedir_local_orders") || "{}");
+            savedOrders[orderCode] = newOrderObj;
+            localStorage.setItem("kedir_local_orders", JSON.stringify(savedOrders));
+          } catch (err) {}
+
+          await syncOrderToSheet({
+            code: orderCode,
+            name: name,
+            phone: phone,
+            item: item,
+            total: total,
+            deposit: 0,
+            address: address,
+            date_eth: ethOrder ? ethOrder.short : orderDate
+          });
+
+          showConfirmation(orderCode, name, item, qty);
+        } else {
+          alert("Telegram ስህተት: " + (data.description || res.status));
+        }
+      } catch (err) {
+        alert("የግንኙነት/ብራውዘር ስህተት: " + (err && err.message ? err.message : err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ትዕዛዝ ላክ";
+      }
+    }
+
+    function badgeHtml(status) {
+      if (status === "አልቋል") return '<span class="badge badge-done">አልቋል</span>';
+      if (status === "በመሰራት ላይ") return '<span class="badge badge-progress">በመሰራት ላይ</span>';
+      return '<span class="badge badge-not-started">ገና አልተጀመረም</span>';
+    }
+
+    function renderOrderResult(code, o) {
+      const box = document.getElementById("resultBox");
+      if (!o) {
+        box.innerHTML = '<div class="not-found">ኮድ ' + code + ' አልተገኘም።</div>';
+        return;
+      }
+      const total = Number(o.total) || 0;
+      const deposit = Number(o.deposit) || 0;
+      const remaining = Math.max(0, total - deposit);
+      box.innerHTML =
+        '<div class="order-card">' +
+          '<div class="row"><span>ደንበኛ</span><strong>' + (o.name || "-") + '</strong></div>' +
+          '<div class="row"><span>ስልክ ቁጥር</span><strong>' + (o.phone || "-") + '</strong></div>' +
+          '<div class="row"><span>ያዘዙት እቃ </span><strong>' + (o.item || "-") + '</strong></div>' +
+          '<div class="row"><span>እቃው ያለበት ሁኔታ</span>' + badgeHtml(o.status) + '</div>' +
+          '<div class="row"><span>ጠቅላላ ዋጋ </span><strong>' + total + ' ብር</strong></div>' +
+          '<div class="row"><span>የተከፈለ ቀብዲ</span><strong>' + deposit + ' ብር</strong></div>' +
+          '<div class="row"><span>ቀሪ ክፍያ</span><strong style="color:#dc2626;">' + remaining + ' ብር</strong></div>' +
+        '</div>';
+    }
+
+    async function checkOrder() {
+      const code = document.getElementById("codeInput").value.trim();
+      const box = document.getElementById("resultBox");
+      if (!code) { box.innerHTML = ""; return; }
+
+      if (hasSheetUrl()) {
+        box.innerHTML = '<div class="order-card">በመፈለግ ላይ...</div>';
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?code=${encodeURIComponent(code)}`);
+          const data = await res.json();
+          if (data && data.found) {
+            renderOrderResult(code, data);
+            return;
+          }
+        } catch (err) {
+          console.warn("Sheet lookup failed, falling back:", err);
+        }
+      }
+
+      renderOrderResult(code, orders[code]);
+    }
+  </script>
+</body>
+</html>
